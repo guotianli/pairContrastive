@@ -1,0 +1,89 @@
+contrast:
+  # FaceForensics++真实图像目录（预处理后的输出目录）
+  real_image_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/original_sequences/youtube/c23/frames_processed"
+  # FaceForensics++伪造图像子数据集列表（每个子数据集单独配置）
+  fake_datasets:
+    - name: "NeuralTextures"
+      path: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames_processed"
+    - name: "FaceSwap"
+      path: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames_processed"
+    - name: "FaceShifter"
+      path: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/FaceShifter/c23/frames_processed"
+    - name: "Face2Face"
+      path: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames_processed"
+    - name: "Deepfakes"
+      path: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames_processed"
+  # JSON输出目录
+  output_file_path: "/data/Btask/DeepfakeBench_new/preprocessing/dataset_json"
+  # 数据集划分比例（训练:验证:测试）
+  split_ratio: [0.7, 0.15, 0.15]
+  # 随机种子（确保划分结果可复现）
+  random_seed: 42
+  # 是否平衡正负样本数量
+  balance_classes: True
+  # 每个类别最大样本数（None表示不限制）
+  samples_per_class: None
+  # 扰动类型（支持的真实图像扰动方式）
+  disturbance_types: ["light", "compress", "pose", "resolution"]
+preprocess:
+  # FaceForensics++专用配置
+  dataset_name: "FaceForensics++"
+
+  # 真实图像配置（original_sequences/youtube/c23/frames）
+  real_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/original_sequences/youtube/c23/frames"
+  real_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/original_sequences/youtube/c23/frames_processed"
+
+  # 伪造图像配置（多数据集列表，每个数据集对应一个换脸方法）
+  fake_datasets:
+    # NeuralTextures伪造图像
+    - fake_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames"
+      fake_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/NeuralTextures/c23/frames_processed"
+    # FaceSwap伪造图像
+    - fake_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames"
+      fake_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/FaceSwap/c23/frames_processed"
+    # FaceShifter伪造图像
+    - fake_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/manipulated_sequences/FaceShifter/c23/frames"
+      fake_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/FaceShifter/c23/frames_processed"
+    # Face2Face伪造图像
+    - fake_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames"
+      fake_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/Face2Face/c23/frames_processed"
+    # Deepfakes伪造图像
+    - fake_input_dir: "/data/Btask/DeepfakeBench/datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames"
+      fake_output_dir: "/data/Btask/DeepfakeBench_new/datasets/FaceForensics++/manipulated_sequences/Deepfakes/c23/frames_processed"
+
+  # 通用配置
+  output_size: 256  # 对齐后图像尺寸
+  log_dir: "./logs/preprocess"  # 日志目录
+
+rearrange:
+  dataset_name: # the name of dataset
+    choices: ['FaceForensics++', 'DeepFakeDetection', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC', 'DeeperForensics-1.0','UADFV','FaceShifter']
+    default: 'FaceForensics++'
+  dataset_root_path: # the root path to the dataset
+    type: str
+    default: ''
+  output_file_path: # the json path to the dataset
+    type: str
+    default: '../preprocessing/dataset_json_v6'
+  comp: # the compression level of videos, only in the dataset of FaceForensics++.
+    choices: ['raw', 'c23', 'c40']
+    default: 'c23'
+  perturbation: # Extensive real-world perturbations are applied to DeeperForensics-1.0 dataset
+    choices: ['end_to_end','end_to_end_level_1','end_to_end_level_2','end_to_end_level_3','end_to_end_level_4',
+              'end_to_end_level_5','end_to_end_mix_2_distortions','end_to_end_mix_3_distortions',
+              'end_to_end_mix_4_distortions','end_to_end_random_level','reenact_postprocess']
+    default: 'end_to_end'
+
+to_lmdb:
+  dataset_name: # the name of dataset
+    choices: ['FaceForensics++', 'DeepFakeDetection', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC', 'DeeperForensics-1.0','UADFV','FaceShifter']
+    default: 'FaceForensics++'
+  dataset_root_path: # the root path to the dataset
+    type: str
+    default: './datasets_v2'
+  output_lmdb_dir: # the json path to the dataset
+    type: str
+    default: './datasets_lmdbs'
+  comp: # the compression level of videos, only in the dataset of FaceForensics++.
+    choices: ['raw', 'c23', 'c40']
+    default: 'c23'

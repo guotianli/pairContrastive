@@ -1,0 +1,45 @@
+contrast:
+  # 真实图像目录（CelebA-HQ-img的绝对路径）
+  real_image_dir: "/data/Btask/DeepfakeBench_new/datasets/CelebA-HQ-img/real_processed"
+  # JSON输出目录（dataset_json的绝对路径）
+  output_file_path: "/data/Btask/DeepfakeBench_new/preprocessing/dataset_json"
+  # 数据集划分比例（训练:验证:测试）
+  split_ratio: [0.7, 0.1, 0.2]  # 明确7:1:2
+  # 随机种子（确保划分结果可复现）
+  random_seed: 42
+  # 是否平衡正负样本数量
+  balance_classes: True
+  # 每个类别最大样本数（None表示不限制）
+  samples_per_class: null
+  # 扰动类型（支持的真实图像扰动方式）
+  disturbance_types: ["light", "compress", "pose", "resolution"]
+
+preprocess:
+  # MegaFaceLCR专用配置（图像数据集）
+  dataset_name: "MegaFaceFTM"
+  input_dir1: "/data/Btask/DeepfakeBench_new/datasets/CelebA-HQ-img"  # 真实图像输入目录
+  input_dir2: "/data/Btask/DeepfakeBench_new/datasets/FTM"           # 伪造图像输入目录
+  output_dir1: "/data/Btask/DeepfakeBench_new/datasets/CelebA-HQ-img/real_processed"  # 真实图像对齐后输出
+  output_dir2: "/data/Btask/DeepfakeBench_new/datasets/MegaFaceFTM/fake_processed"  # 伪造图像对齐后输出
+  output_size: 256  # 对齐后图像尺寸
+  log_dir: "./logs/preprocess"  # 日志目录
+
+rearrange:
+  dataset_name:
+    choices: ['FaceForensics++', 'DeepFakeDetection', 'Celeb-DF-v1', 'Celeb-DF-v2','DFDCP', 'DFDC', 'DeeperForensics-1.0','UADFV','FaceShifter',
+              'MegaFaceIDIDB', 'MegaFaceLCRDB', 'MegaFaceFTMDB']  # 修正拼写：Megaface→MegaFace
+    default: 'MegaFaceIDIDB'  # 同步修正
+  dataset_root_path:
+    type: str
+    default: ''
+  output_file_path:
+    type: str
+    default: "/data/Btask/DeepfakeBench_new/preprocessing/dataset_json"
+  comp:
+    choices: ['raw', 'c23', 'c40']
+    default: 'c23'
+  perturbation:
+    choices: ['end_to_end','end_to_end_level_1','end_to_end_level_2','end_to_end_level_3','end_to_end_level_4',
+              'end_to_end_level_5','end_to_end_mix_2_distortions','end_to_end_mix_3_distortions',
+              'end_to_end_mix_4_distortions','end_to_end_random_level','reenact_postprocess']
+    default: 'end_to_end'

@@ -1,0 +1,15 @@
+mode: test
+lmdb: False
+rgb_dir: './datasets/rgb'
+lmdb_dir:  './datasets/lmdb'
+# test_config.yaml 中修改这一行
+dataset_json_folder: /data/Btask/DeepfakeBench_new/preprocessing/dataset_json
+# 标签映射（兼容所有数据集，样本级label已在JSON中定义）
+label_dict:
+  # MegaFace系列（新生成的数据集）
+  MegaFaceIDIDB_real: 0
+  MegaFaceIDIDB_fake: 1
+  MegaFaceLCRDB_real: 0
+  MegaFaceLCRDB_fake: 1
+  MegaFaceFTMDB_real: 0
+  MegaFaceFTMDB_fake: 1
