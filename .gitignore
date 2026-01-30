@@ -3,3 +3,7 @@ Forensic/freq/MegaFaceFTM_cam_visualizations/
 # 过滤系统缓存和Python编译文件
 __pycache__/
 *.pyc
+*.pth
+*.pt
+.idea/
+training/pretrained/
